@@ -11,7 +11,7 @@ pipeline {
         FRONTEND_IMAGE = 'khawaja0011/app-frontend'
 
         EC2_USER = 'ubuntu'
-        EC2_HOST = '13.200.227.239'
+        EC2_HOST = '13.233.174.96'
     }
 
 
@@ -24,7 +24,7 @@ pipeline {
         stage('Linux Worker') {
 
             agent {
-                label 'java-linux-01'
+                label 'linux-agent'
             }
 
             stages {
