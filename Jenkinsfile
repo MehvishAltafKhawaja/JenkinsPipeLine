@@ -11,7 +11,7 @@ pipeline {
         FRONTEND_IMAGE = 'khawaja0011/app-frontend'
 
         EC2_USER = 'ubuntu'
-        EC2_HOST = '13.233.174.96'
+        EC2_HOST = '13.204.153.201'
     }
 
 
