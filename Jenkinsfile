@@ -125,32 +125,33 @@ pipeline {
                 }
 
 
-                stage('Build Backend') {
-                    steps {
+              stage('Build Backend') {
+                 steps {
+                   echo '===== BUILD BACKEND IMAGE ====='
 
-                        echo '===== BUILD BACKEND IMAGE ====='
+                   sh '''
+                         export DOCKER_BUILDKIT=1
 
-                        sh '''
-                            docker build \
-                            -t ${BACKEND_IMAGE}:${BUILD_NUMBER} \
-                            ./backend
+                          docker build \
+                         -t ${BACKEND_IMAGE}:${BUILD_NUMBER} \
+                         ./backend
                         '''
                     }
                 }
-
 
                 stage('Build Frontend') {
-                    steps {
+    steps {
+        echo '===== BUILD FRONTEND IMAGE ====='
 
-                        echo '===== BUILD FRONTEND IMAGE ====='
+        sh '''
+            export DOCKER_BUILDKIT=1
 
-                        sh '''
-                            docker build \
-                            -t ${FRONTEND_IMAGE}:${BUILD_NUMBER} \
-                            ./frontend
-                        '''
-                    }
-                }
+            docker build \
+            -t ${FRONTEND_IMAGE}:${BUILD_NUMBER} \
+            ./frontend
+        '''
+    }
+}
 
 
                 stage('Docker Hub Login') {
